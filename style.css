@@ -1,3 +1,7 @@
+/* ==========================================================================
+                          Reset & Costum properties
+   ========================================================================== */
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -7,5 +11,246 @@
 :root {
   --font-family-base: "Barlow Semi Condensed", sans-serif;
 
+  --color-purple-50: hsl(260, 100%, 95%);
+  --color-purple-300: hsl(264, 82%, 80%);
   --color-purple-500: hsl(263, 55%, 52%);
+
+  --color-white: hsl(0, 0%, 100%);
+
+  --color-grey-100: hsl(214, 17%, 92%);
+  --color-grey-200: hsl(0, 0%, 81%);
+  --color-grey-400: hsl(224, 10%, 45%);
+  --color-grey-500: hsl(217, 19%, 35%);
+
+  --color-dark-blue: hsl(219, 29%, 14%);
+
+  --color-black: hsl(0, 0%, 7%);
+}
+
+/* ==========================================================================
+                            Body & Main Section
+   ========================================================================== */
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 5rem;
+  background-color: var(--color-grey-100);
+  font-family: var(--font-family-base);
+}
+
+.feedbacks {
+  display: grid;
+  grid-template-columns: 4fr 1fr;
+  gap: 1.5rem;
+  max-width: 75rem;
+}
+
+.feedback {
+  border-radius: 0.5rem;
+  padding: 1.8rem;
+  box-shadow: 10px 10px 25px rgba(0, 0, 0, 0.26);
+}
+
+.feedbacks__left-section {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.feedbacks__left-section-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+
+.feedbacks__left-section-bottom {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1.5rem;
+}
+
+.client-img {
+  border-radius: 50%;
+  width: 40px;
+  border: solid 2px var(--color-purple-300);
+}
+
+.feedback__client-info {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+}
+
+.feedback__client-info-text-name {
+  margin-bottom: 0.3rem;
+  color: var(--color-purple-50);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.feedback__client-info-text-status {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-purple-300);
+}
+
+.feedback__title {
+  margin-top: 0.8rem;
+  font-weight: 500;
+  font-size: 1.4rem;
+  margin-bottom: 1.2rem;
+  z-index: 10;
+}
+
+.feedback__desc {
+  font-size: 0.9rem;
+}
+
+.qoute-mark {
+  position: absolute;
+  right: 10%;
+  top: 0;
+  z-index: -1;
+}
+
+/* ==========================================================================
+                                Card Modifiers
+   ========================================================================== */
+
+/* Purple card
+========================================================================== */
+.card--purple {
+  background-color: var(--color-purple-500);
+  position: relative;
+  z-index: 1;
+}
+
+.card--purple .feedback__title {
+  color: var(--color-white);
+}
+
+.card--purple .feedback__desc {
+  color: var(--color-purple-50);
+  line-height: 1.5;
+}
+
+/* Gray card
+========================================================================== */
+.card--gray {
+  background-color: var(--color-grey-500);
+}
+
+.card--gray .feedback__client-info-text-name {
+  color: var(--color-grey-100);
+}
+
+.card--gray .feedback__client-info-text-status {
+  color: var(--color-grey-200);
+}
+
+.card--gray .client-img {
+  border: solid 2px var(--color-grey-200);
+}
+
+.card--gray .feedback__title {
+  color: var(--color-white);
+}
+
+.card--gray .feedback__desc {
+  color: var(--color-grey-100);
+  line-height: 1.5;
+}
+
+/* Black card
+========================================================================== */
+.card--black {
+  background-color: var(--color-dark-blue);
+}
+
+.card--black .feedback__client-info-text-name {
+  color: var(--color-grey-200);
+}
+
+.card--black .feedback__client-info-text-status {
+  color: var(--color-grey-200);
+}
+
+.card--black .client-img {
+  border: solid 2px var(--color-purple-300);
+}
+
+.card--black .feedback__title {
+  color: var(--color-grey-100);
+}
+
+.card--black .feedback__desc {
+  color: var(--color-grey-200);
+}
+
+/* White cards
+========================================================================== */
+.card--white {
+  background-color: var(--color-white);
+}
+
+.card--white .feedback__client-info-text-name {
+  color: var(--color-black);
+}
+
+.card--white .feedback__client-info-text-status {
+  color: var(--color-dark-blue);
+  font-size: 0.8rem;
+}
+
+.card--white .client-img {
+  border: solid 2px var(--color-grey-200);
+}
+
+.card--white .feedback__title {
+  color: var(--color-black);
+  font-size: 1.35rem;
+}
+
+.card--white .feedback__desc {
+  color: var(--color-grey-500);
+}
+
+.feedbacks__left-section .card--white .feedback__title {
+  font-size: 1.6rem;
+}
+
+.feedbacks__left-section .card--white .feedback__desc {
+  font-size: 1rem;
+}
+
+@media (max-width: 1125px) {
+  .feedbacks {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 925px) {
+  body {
+    padding: 1rem;
+  }
+
+  .feedbacks__left-section {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .feedbacks__left-section-bottom {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .feedbacks__left-section-top {
+    display: flex;
+    flex-direction: column;
+  }
 }
